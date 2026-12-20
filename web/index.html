@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="icon" href="data:,">
+  <title>Ring Health</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Ring Health</h1>
+    <p id="support" class="muted small"></p>
+    <p id="banner" class="banner" hidden>Demo data is loaded. Erase it under Data before you rely on these numbers.</p>
+  </header>
+
+  <nav>
+    <a href="#today">Today</a>
+    <a href="#sleep">Sleep</a>
+    <a href="#trends">Trends</a>
+    <a href="#live">Ring</a>
+    <a href="#data">Data</a>
+  </nav>
+
+  <main>
+    <section id="today">
+      <h2>Today <span id="today-date" class="muted small"></span></h2>
+      <div class="cards">
+        <div class="card big">
+          <div class="label">Recovery</div>
+          <div class="value" id="recovery">–</div>
+          <div class="sub" id="recovery-status"></div>
+        </div>
+        <div class="card big">
+          <div class="label">Strain</div>
+          <div class="value" id="strain">–</div>
+          <div class="sub">0 to 21</div>
+        </div>
+        <div class="card">
+          <div class="label">Sleep performance</div>
+          <div class="value" id="perf">–</div>
+          <div class="sub">last night, %</div>
+        </div>
+        <div class="card">
+          <div class="label">Asleep</div>
+          <div class="value" id="asleep">–</div>
+          <div class="sub" id="need"></div>
+        </div>
+        <div class="card">
+          <div class="label">HRV (RMSSD)</div>
+          <div class="value" id="hrv">–</div>
+          <div class="sub">ms, last night</div>
+        </div>
+        <div class="card">
+          <div class="label">Resting HR</div>
+          <div class="value" id="rhr">–</div>
+          <div class="sub">bpm, asleep</div>
+        </div>
+      </div>
+      <h3>Heart-rate zones today (minutes)</h3>
+      <div id="zones" class="zones"></div>
+    </section>
+
+    <section id="sleep">
+      <h2>Last night</h2>
+      <dl id="sleep-detail"></dl>
+      <p class="muted small">Sleep is estimated from heart rate and motion. There are no sleep stages yet.</p>
+    </section>
+
+    <section id="trends">
+      <h2>Last 14 days</h2>
+      <div class="legend small muted"><span class="dot rec"></span>Recovery <span class="dot str"></span>Strain</div>
+      <div id="trend"></div>
+      <p class="muted small" id="tl"></p>
+    </section>
+
+    <section id="live">
+      <h2>Ring</h2>
+      <div class="row">
+        <button id="btn-connect">Connect ring</button>
+        <button id="btn-sim" class="secondary">Simulate ring</button>
+        <button id="btn-stop" class="secondary" disabled>Stop</button>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="label">Heart rate</div>
+          <div class="value" id="live-hr">–</div>
+        </div>
+        <div class="card">
+          <div class="label">Beats this session</div>
+          <div class="value" id="live-beats">0</div>
+        </div>
+        <div class="card">
+          <div class="label">RMSSD (about 2 min)</div>
+          <div class="value" id="live-rmssd">–</div>
+        </div>
+      </div>
+      <pre id="log" class="log"></pre>
+    </section>
+
+    <section id="data">
+      <h2>Data and settings</h2>
+      <div class="form">
+        <label>Age
+          <input id="age" type="number" min="10" max="100" inputmode="numeric">
+        </label>
+        <label>Max HR override (blank = from age)
+          <input id="maxhr" type="number" min="100" max="230" inputmode="numeric" placeholder="auto">
+        </label>
+      </div>
+      <div class="row">
+        <button id="btn-demo" class="secondary">Load 21-day demo</button>
+        <button id="btn-export" class="secondary">Export JSON</button>
+        <label class="button secondary">Import JSON
+          <input id="file" type="file" accept="application/json,.json" hidden>
+        </label>
+        <button id="btn-clear" class="danger">Erase all data</button>
+      </div>
+      <p id="counts" class="muted small"></p>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

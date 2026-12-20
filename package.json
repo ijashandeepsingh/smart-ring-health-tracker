@@ -1,0 +1,11 @@
+{
+  "name": "ring-health",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first WHOOP-style analytics for a BLE smart ring",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "serve": "node serve.mjs"
+  }
+}
