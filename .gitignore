@@ -22,3 +22,8 @@ credentials.*
 .idea/
 .vscode/
 *.log
+
+# Xcode: the project is generated from ios/project.yml, and user state stays on the Mac
+ios/RingHealth.xcodeproj/
+xcuserdata/
+DerivedData/

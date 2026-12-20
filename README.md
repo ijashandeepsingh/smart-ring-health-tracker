@@ -47,7 +47,7 @@ Then open `https://192.168.1.50:8443` in Bluefy. Two things are unverified:
 
 ### Option B: native SwiftUI app (needs a Mac and Xcode)
 
-With a free Apple ID, Xcode can install an app on your own iPhone. Free-account apps expire after 7 days and need re-signing. `praveetgupta/openstrain` (MIT) documents this exact route for a WHOOP strap. Use it as a setup reference only. Background Bluetooth is what makes overnight sync work, so this is the route I'd expect to need for sleep tracking. It would be a separate build, and I cannot compile Swift here.
+With a free Apple ID, Xcode can install an app on your own iPhone. Free-account apps expire after 7 days and need re-signing. `praveetgupta/openstrain` (MIT) documents this exact route for a WHOOP strap. Use it as a setup reference only. Background Bluetooth is what makes overnight sync work, so this is the route I'd expect to need for sleep tracking. The SwiftUI source is in `ios/` (see `ios/README.md`). It passes its logic tests on Linux, but it has not been built in Xcode yet, because this environment has no Mac.
 
 ### Two practical points
 
